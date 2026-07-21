@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ProfileForge — GitHub Profile README Generator</title>
+<meta name="description" content="Build a beautiful GitHub profile README in seconds. No sign-up, runs entirely in your browser." />
+<style>
+  :root{
+    --bg:#0d1117; --panel:#161b22; --border:#30363d; --text:#e6edf3;
+    --muted:#8b949e; --accent:#2f81f7; --accent2:#3fb950; --radius:10px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+       background:var(--bg);color:var(--text);line-height:1.5}
+  header{padding:22px 24px;border-bottom:1px solid var(--border);display:flex;
+         align-items:center;gap:12px;position:sticky;top:0;background:var(--bg);z-index:10}
+  header h1{font-size:19px;margin:0;font-weight:700;letter-spacing:-.3px}
+  header .tag{color:var(--muted);font-size:13px;margin-left:auto}
+  .logo{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--accent2));
+        display:grid;place-items:center;font-weight:800;color:#fff}
+  .wrap{display:grid;grid-template-columns:1fr 1fr;gap:0;min-height:calc(100vh - 76px)}
+  .form{padding:24px;overflow:auto;border-right:1px solid var(--border)}
+  .preview{padding:24px;overflow:auto;background:#010409}
+  .group{margin-bottom:18px}
+  label{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.5px;
+        color:var(--muted);margin-bottom:6px;font-weight:600}
+  input,textarea{width:100%;background:var(--panel);border:1px solid var(--border);
+        color:var(--text);padding:10px 12px;border-radius:8px;font-size:14px;font-family:inherit}
+  input:focus,textarea:focus{outline:none;border-color:var(--accent)}
+  textarea{resize:vertical;min-height:64px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+  .chip{padding:6px 12px;border:1px solid var(--border);border-radius:999px;font-size:13px;
+        cursor:pointer;user-select:none;background:var(--panel);transition:.15s}
+  .chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .toggles{display:flex;flex-direction:column;gap:8px}
+  .toggle{display:flex;align-items:center;gap:10px;font-size:14px;cursor:pointer}
+  .toggle input{width:auto}
+  .bar{display:flex;gap:10px;align-items:center;margin-bottom:16px}
+  button{background:var(--accent);color:#fff;border:none;padding:10px 16px;border-radius:8px;
+         font-size:14px;font-weight:600;cursor:pointer}
+  button.secondary{background:var(--panel);border:1px solid var(--border);color:var(--text)}
+  button:active{transform:translateY(1px)}
+  pre{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:16px;
+      overflow:auto;font-size:12.5px;white-space:pre-wrap;word-break:break-word;margin:0}
+  .rendered img{max-width:100%}
+  .rendered h1{border:none}
+  .tabs{display:flex;gap:6px;margin-bottom:14px}
+  .tabs button{background:var(--panel);border:1px solid var(--border);color:var(--muted)}
+  .tabs button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .hint{color:var(--muted);font-size:12px;margin-top:6px}
+  @media(max-width:880px){.wrap{grid-template-columns:1fr}.form{border-right:none;border-bottom:1px solid var(--border)}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">PF</div>
+  <h1>ProfileForge</h1>
+  <span class="tag">GitHub profile README generator · runs 100% in your browser</span>
+</header>
+
+<div class="wrap">
+  <section class="form">
+    <div class="group">
+      <label>GitHub username</label>
+      <input id="username" placeholder="octocat" />
+    </div>
+    <div class="row">
+      <div class="group">
+        <label>Display name</label>
+        <input id="name" placeholder="Jane Doe" />
+      </div>
+      <div class="group">
+        <label>Title / role</label>
+        <input id="title" placeholder="Full-Stack Developer" />
+      </div>
+    </div>
+    <div class="group">
+      <label>Tagline (shown as animated typing text)</label>
+      <input id="tagline" placeholder="Building things for the web · Always learning" />
+    </div>
+    <div class="group">
+      <label>About me</label>
+      <textarea id="about" placeholder="A short paragraph about what you do and what you're into."></textarea>
+    </div>
+
+    <div class="group">
+      <label>Skills (click to toggle)</label>
+      <div class="chips" id="skills"></div>
+    </div>
+
+    <div class="row">
+      <div class="group"><label>Twitter/X handle</label><input id="twitter" placeholder="janedoe" /></div>
+      <div class="group"><label>LinkedIn handle</label><input id="linkedin" placeholder="jane-doe" /></div>
+    </div>
+    <div class="row">
+      <div class="group"><label>Website URL</label><input id="website" placeholder="https://jane.dev" /></div>
+      <div class="group"><label>Email</label><input id="email" placeholder="jane@example.com" /></div>
+    </div>
+
+    <div class="group">
+      <label>Widgets</label>
+      <div class="toggles">
+        <label class="toggle"><input type="checkbox" id="w_stats" checked /> GitHub stats card</label>
+        <label class="toggle"><input type="checkbox" id="w_streak" checked /> Streak stats</label>
+        <label class="toggle"><input type="checkbox" id="w_langs" checked /> Top languages</label>
+        <label class="toggle"><input type="checkbox" id="w_typing" checked /> Animated typing header</label>
+        <label class="toggle"><input type="checkbox" id="w_trophies" /> Trophy case</label>
+        <label class="toggle"><input type="checkbox" id="w_visitors" /> Visitor counter</label>
+      </div>
+    </div>
+  </section>
+
+  <section class="preview">
+    <div class="tabs">
+      <button id="tabPreview" class="active">Preview</button>
+      <button id="tabMarkdown">Markdown</button>
+    </div>
+    <div class="bar">
+      <button id="copy">Copy markdown</button>
+      <button id="download" class="secondary">Download README.md</button>
+    </div>
+    <div id="renderedWrap" class="rendered"></div>
+    <pre id="mdWrap" style="display:none"></pre>
+    <p class="hint">Paste the markdown into <code>&lt;username&gt;/&lt;username&gt;</code> repo's README.md and it shows on your profile.</p>
+  </section>
+</div>
+
+<script>
+const SKILLS = ["JavaScript","TypeScript","Python","React","Node.js","Go","Rust","Java",
+  "C++","HTML5","CSS3","Tailwind","Vue","Next.js","PostgreSQL","MongoDB","Docker",
+  "Kubernetes","AWS","Git","Figma","Linux"];
+const SLUG = {"JavaScript":"javascript","TypeScript":"typescript","Python":"python",
+  "React":"react","Node.js":"node.js","Go":"go","Rust":"rust","Java":"java","C++":"c%2B%2B",
+  "HTML5":"html5","CSS3":"css3","Tailwind":"tailwindcss","Vue":"vue.js","Next.js":"next.js",
+  "PostgreSQL":"postgresql","MongoDB":"mongodb","Docker":"docker","Kubernetes":"kubernetes",
+  "AWS":"amazonaws","Git":"git","Figma":"figma","Linux":"linux"};
+const selected = new Set(["JavaScript","React","Node.js"]);
+
+const skillsEl = document.getElementById("skills");
+SKILLS.forEach(s=>{
+  const c=document.createElement("span");
+  c.className="chip"+(selected.has(s)?" on":"");
+  c.textContent=s;
+  c.onclick=()=>{selected.has(s)?selected.delete(s):selected.add(s);
+    c.classList.toggle("on");render();};
+  skillsEl.appendChild(c);
+});
+
+const $=id=>document.getElementById(id);
+const inputs=["username","name","title","tagline","about","twitter","linkedin","website","email",
+  "w_stats","w_streak","w_langs","w_typing","w_trophies","w_visitors"];
+inputs.forEach(id=>$(id).addEventListener("input",render));
+
+function badge(label,slug,color){
+  return `![${label}](https://img.shields.io/badge/-${encodeURIComponent(label)}-000?style=for-the-badge&logo=${slug}&logoColor=white)`;
+}
+
+function buildMarkdown(){
+  const u=$("username").value.trim()||"your-username";
+  const name=$("name").value.trim()||"Your Name";
+  const title=$("title").value.trim();
+  const tagline=$("tagline").value.trim();
+  const about=$("about").value.trim();
+  let md="";
+
+  if($("w_typing").checked && tagline){
+    const lines=encodeURIComponent(tagline.split("·").map(s=>s.trim()).join(";"));
+    md+=`<h1 align="center">Hi, I'm ${name} 👋</h1>\n\n`;
+    md+=`<p align="center">\n  <a href="https://github.com/${u}">\n    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=22&duration=3000&pause=1000&center=true&vCenter=true&width=500&lines=${lines}" alt="typing" />\n  </a>\n</p>\n\n`;
+  } else {
+    md+=`# Hi, I'm ${name} 👋\n\n`;
+    if(title) md+=`### ${title}\n\n`;
+  }
+  if(title && $("w_typing").checked) md+=`<p align="center">${title}</p>\n\n`;
+  if(about) md+=`${about}\n\n`;
+
+  if(selected.size){
+    md+=`## 🛠️ Tech Stack\n\n`;
+    md+=[...selected].map(s=>badge(s,SLUG[s]||s.toLowerCase())).join(" ")+"\n\n";
+  }
+
+  if($("w_stats").checked||$("w_streak").checked||$("w_langs").checked){
+    md+=`## 📊 GitHub Stats\n\n<p align="center">\n`;
+    if($("w_stats").checked)
+      md+=`  <img height="165" src="https://github-readme-stats.vercel.app/api?username=${u}&show_icons=true&theme=tokyonight&hide_border=true" alt="stats" />\n`;
+    if($("w_streak").checked)
+      md+=`  <img height="165" src="https://streak-stats.demolab.com?user=${u}&theme=tokyonight&hide_border=true" alt="streak" />\n`;
+    md+=`</p>\n\n`;
+    if($("w_langs").checked)
+      md+=`<p align="center">\n  <img height="150" src="https://github-readme-stats.vercel.app/api/top-langs/?username=${u}&layout=compact&theme=tokyonight&hide_border=true" alt="top langs" />\n</p>\n\n`;
+  }
+
+  if($("w_trophies").checked){
+    md+=`## 🏆 Trophies\n\n<p align="center">\n  <img src="https://github-profile-trophy.vercel.app/?username=${u}&theme=tokyonight&no-frame=true&column=7" alt="trophies" />\n</p>\n\n`;
+  }
+
+  const socials=[];
+  const tw=$("twitter").value.trim(), li=$("linkedin").value.trim(),
+        web=$("website").value.trim(), em=$("email").value.trim();
+  if(tw) socials.push(`[![X](https://img.shields.io/badge/-@${tw}-000?style=flat-square&logo=x&logoColor=white)](https://x.com/${tw})`);
+  if(li) socials.push(`[![LinkedIn](https://img.shields.io/badge/-LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://linkedin.com/in/${li})`);
+  if(web) socials.push(`[![Website](https://img.shields.io/badge/-Website-2f81f7?style=flat-square&logo=googlechrome&logoColor=white)](${web})`);
+  if(em) socials.push(`[![Email](https://img.shields.io/badge/-Email-D14836?style=flat-square&logo=gmail&logoColor=white)](mailto:${em})`);
+  if(socials.length){
+    md+=`## 🌐 Connect\n\n`+socials.join(" ")+"\n\n";
+  }
+
+  if($("w_visitors").checked){
+    md+=`<p align="center">\n  <img src="https://komarev.com/ghpvc/?username=${u}&style=flat-square&color=2f81f7" alt="visitors" />\n</p>\n`;
+  }
+  return md.trimEnd()+"\n";
+}
+
+// minimal markdown -> html for preview
+function mdToHtml(md){
+  const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  let html=md
+    .replace(/<img[^>]*src="([^"]+)"[^>]*alt="([^"]*)"[^>]*\/?>/g,
+      (m,src,alt)=>`<img src="${src}" alt="${alt}" style="max-width:100%;margin:4px" />`)
+    .replace(/<[^>]+>/g,m=>/^<\/?(p|h1|img|a)/i.test(m)?m:"");
+  html=html
+    .replace(/^### (.*$)/gm,(m,t)=>`<h3>${esc(t)}</h3>`)
+    .replace(/^## (.*$)/gm,(m,t)=>`<h2>${esc(t)}</h2>`)
+    .replace(/^# (.*$)/gm,(m,t)=>`<h1>${esc(t)}</h1>`)
+    .replace(/!\[([^\]]*)\]\(([^)]+)\)/g,(m,a,s)=>`<img src="${s}" alt="${a}" style="margin:3px" />`)
+    .replace(/\[([^\]]*)\]\(([^)]+)\)/g,(m,t,h)=>t);
+  return html;
+}
+
+function render(){
+  const md=buildMarkdown();
+  $("mdWrap").textContent=md;
+  $("renderedWrap").innerHTML=mdToHtml(md);
+}
+
+$("tabPreview").onclick=()=>{$("tabPreview").classList.add("active");$("tabMarkdown").classList.remove("active");
+  $("renderedWrap").style.display="";$("mdWrap").style.display="none";};
+$("tabMarkdown").onclick=()=>{$("tabMarkdown").classList.add("active");$("tabPreview").classList.remove("active");
+  $("renderedWrap").style.display="none";$("mdWrap").style.display="";};
+
+$("copy").onclick=async()=>{
+  await navigator.clipboard.writeText(buildMarkdown());
+  $("copy").textContent="Copied ✓";setTimeout(()=>$("copy").textContent="Copy markdown",1500);
+};
+$("download").onclick=()=>{
+  const blob=new Blob([buildMarkdown()],{type:"text/markdown"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="README.md";a.click();
+};
+
+render();
+</script>
+</body>
+</html>
