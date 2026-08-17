@@ -1,15 +1,15 @@
 <h1 align="center">🔨 ProfileForge</h1>
 
 <p align="center">
-  <b>Build a beautiful GitHub profile README in seconds — no sign-up, no backend, 100% in your browser.</b>
+<b>Build a beautiful GitHub profile README in seconds — no sign-up, no backend, 100% in your browser.</b>
 </p>
 
 <p align="center">
-  <a href="https://kerim-myratlyev.github.io/profileforge/">🚀 Live Demo</a>
-  ·
-  <a href="#features">Features</a>
-  ·
-  <a href="#how-it-works">How it works</a>
+<a href="https://kerim-myratlyev.github.io/profileforge/">🚀 Live Demo</a>
+·
+<a href="#features">Features</a>
+·
+<a href="#how-it-works">How it works</a>
 </p>
 
 ---
@@ -17,6 +17,12 @@
 Your GitHub profile README is the first thing people see when they visit your profile — but writing one by hand means wrestling with HTML alignment, shields.io badge URLs, and half a dozen stats widgets. **ProfileForge** turns that into a two-minute job: fill in a few fields, toggle the widgets you want, and copy clean, ready-to-paste markdown.
 
 Everything runs client-side in a single HTML file. Nothing you type is uploaded anywhere.
+
+## 📸 Preview
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/ce30a2ca-b978-4645-a6ed-82786b474122" alt="ProfileForge live editor — form on the left, live README preview on the right" width="820" />
+</p>
 
 ## Features
 
